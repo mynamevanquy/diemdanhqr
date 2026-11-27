@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đăng nhập · Điểm danh CDIO</title><link rel="stylesheet" href="/app.css"></head>
+<body class="login-page">
+<main class="login-layout">
+  <section class="login-intro"><a class="brand" href="/">▦ <span>CDIO<span class="brand-light"> / Điểm danh</span></span></a>
+    <span class="eyebrow">LỚP HỌC KẾT NỐI</span><h1>Mỗi buổi học.<br>Một lần quét.</h1>
+    <p>Điểm danh bằng QR động, theo dõi chuyên cần và dành nhiều thời gian hơn cho bài học.</p>
+    <div class="decor-qr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <small>Conceive · Design · Implement · Operate</small>
+  </section>
+  <section class="login-card"><span class="eyebrow">CHÀO MỪNG TRỞ LẠI</span><h2>Đăng nhập tài khoản</h2><p class="muted">Sử dụng tài khoản do giảng viên hoặc quản trị viên cấp.</p>
+    <div class="notice error" th:if="${param.error}">Tên đăng nhập hoặc mật khẩu chưa đúng.</div>
+    <div class="notice success" th:if="${param.logout}">Bạn đã đăng xuất.</div>
+    <form th:action="@{/login}" method="post">
+      <label>Tên đăng nhập<input name="username" autocomplete="username" required autofocus maxlength="80" placeholder="Nhập tên đăng nhập"></label>
+      <label>Mật khẩu<input type="password" name="password" autocomplete="current-password" required placeholder="Nhập mật khẩu"></label>
+      <button class="primary wide" type="submit">Đăng nhập</button>
+    </form>
+    <details th:if="${demo}" class="demo"><summary>Tài khoản trải nghiệm</summary><p>Quản trị <code>admin / Admin@12345</code></p><p>Giảng viên <code>giangvien / Teacher@12345</code></p><p>Sinh viên <code>sv01 / Student@12345</code></p><small>Có 30 sinh viên mẫu, từ sv01 đến sv30.</small></details>
+  </section>
+</main></body></html>

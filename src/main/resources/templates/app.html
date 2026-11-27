@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" th:content="${_csrf.token}"><meta name="csrf-header" th:content="${_csrf.headerName}"><title>Điểm danh CDIO</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body>
+<div class="shell">
+  <aside class="sidebar"><a class="brand" href="/">▦ <span>CDIO<span class="brand-light"> / Điểm danh</span></span></a><p class="nav-label">KHÔNG GIAN LỚP HỌC</p><nav id="navigation" aria-label="Điều hướng"></nav><div class="sidebar-bottom"><span class="tag" th:if="${demo}">Chế độ trải nghiệm</span><button data-action="password" class="quiet">Đổi mật khẩu</button><form th:action="@{/logout}" method="post"><button class="quiet" type="submit">Đăng xuất</button></form></div></aside>
+  <div class="workspace"><header class="topbar"><span>HỆ THỐNG ĐIỂM DANH QR</span><div id="identity"></div></header><main id="content" tabindex="-1"><p>Đang tải lớp học…</p></main><footer>CDIO / Học tập cùng nhau, hiện diện cùng nhau.</footer></div>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="modal"><div class="dialog-heading"><h2 id="modal-title"></h2><button data-action="close-modal" class="icon-button" aria-label="Đóng">×</button></div><div id="modal-body"></div></dialog>
+</body></html>

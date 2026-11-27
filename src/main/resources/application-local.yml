@@ -1,0 +1,3 @@
+app:
+  demo-data: true
+  qr-secret: ${QR_SECRET:local-demo-only-change-this-key-before-deploying-2026}
